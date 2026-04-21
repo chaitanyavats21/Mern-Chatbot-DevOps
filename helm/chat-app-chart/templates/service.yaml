@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat-app
+  labels:
+    app: chat-app
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: chat-app
+  ports:
+    - port: {{ (index .Values.service.ports 0).port }}
+      targetPort: {{ (index .Values.service.ports 0).targetPort }}
+      nodePort: {{ (index .Values.service.ports 0).nodePort }}
